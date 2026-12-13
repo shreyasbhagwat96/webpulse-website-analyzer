@@ -183,17 +183,11 @@ const results = await analyzeWebsite(
 
 });
 
-app.listen(PORT, "127.0.0.1", () => {
 
-    console.log(`WebPulse running at http://localhost:${PORT}`);
-
-})
 const HOST = process.env.RENDER === "true"
     ? "0.0.0.0"
     : "127.0.0.1";
 
 app.listen(PORT, HOST, () => {
-
-    console.log(`WebPulse running on port ${PORT}`);
-
+    console.log(`WebPulse running on ${HOST}:${PORT}`);
 });
