@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WebPulse website performance and SEO analyzer">
+
+    <title>WebPulse | Website Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ Web<span>Pulse</span></a>
+       <div class="nav-actions">
+
+    <span class="badge">Website Analytics</span>
+
+    <button type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch to light mode">
+        ☀️
+    </button>
+
+</div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="tag">WEBSITE INTELLIGENCE TOOL</div>
+
+            <h1>Analyze. Optimize.<br>
+                <span>Perform Better.</span>
+            </h1>
+
+            <p>
+                Discover your website's performance, SEO,
+                accessibility and technical health.
+            </p>
+<div class="device-selector">
+
+    <button type="button"
+            class="device-btn active"
+            data-device="mobile"
+            aria-pressed="true">
+        📱 Mobile
+    </button>
+
+    <button type="button"
+            class="device-btn"
+            data-device="desktop"
+            aria-pressed="false">
+        🖥️ Desktop
+    </button>
+
+</div>
+            <form id="analyzeForm" class="search-box">
+
+                <input
+                    type="url"
+                    id="websiteUrl"
+                    placeholder="https://example.com"
+                    aria-label="Website URL"
+                    required
+                >
+
+                <button type="submit" id="analyzeBtn">
+                    Analyze Website →
+                </button>
+
+            </form>
+
+            <p class="status" id="status" role="status"></p>
+
+            <div class="powered">
+                Powered by Google Lighthouse
+            </div>
+
+        </section>
+
+        <section class="dashboard">
+
+            <div class="section-heading">
+                <div class="overview-header">
+
+    <div>
+        <h2>Website Overview</h2>
+        <p>Understand your website's overall health</p>
+    </div>
+
+   <div class="report-actions">
+
+    <span id="deviceBadge" class="device-badge">
+        No analysis yet
+    </span>
+
+    <button id="downloadBtn"
+            type="button"
+            class="download-btn"
+            disabled>
+
+        ↓ Download PDF
+
+    </button>
+
+</div>
+
+</div>
+            </div>
+
+            <div class="score-grid">
+
+                <div class="card">
+                    <div class="score" id="performanceScore">--</div>
+                    <h3>Performance</h3>
+                    <p>Speed and loading efficiency</p>
+                </div>
+
+                <div class="card">
+                    <div class="score" id="seoScore">--</div>
+                    <h3>SEO</h3>
+                    <p>Search engine optimization</p>
+                </div>
+
+                <div class="card">
+                    <div class="score" id="accessibilityScore">--</div>
+                    <h3>Accessibility</h3>
+                    <p>Usability for everyone</p>
+                </div>
+
+                <div class="card">
+                    <div class="score" id="bestPracticesScore">--</div>
+                    <h3>Best Practices</h3>
+                    <p>Technical quality and standards</p>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Performance Metrics</h2>
+                <p>Detailed website loading measurements</p>
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <h3>First Contentful Paint</h3>
+                    <h2 id="fcp">--</h2>
+                    <p>Time to display initial content</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Largest Contentful Paint</h3>
+                    <h2 id="lcp">--</h2>
+                    <p>Time to display main content</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Total Blocking Time</h3>
+                    <h2 id="tbt">--</h2>
+                    <p>Time spent blocking interaction</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Cumulative Layout Shift</h3>
+                    <h2 id="cls">--</h2>
+                    <p>Visual stability of the page</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Speed Index</h3>
+                    <h2 id="speedIndex">--</h2>
+                    <p>Speed of visible content loading</p>
+                </div>
+
+            </div>
+            <!-- Website Issues Section -->
+
+<div class="section-heading">
+    <h2>Issues & Recommendations</h2>
+    <p>Discover what is affecting your website's performance.</p>
+</div>
+
+<div class="issue-summary">
+
+    <div class="summary-card">
+        <p>Total Issues</p>
+        <h2 id="totalIssues">--</h2>
+    </div>
+
+    <div class="summary-card critical-summary">
+        <p>Critical Issues</p>
+        <h2 id="criticalIssues">--</h2>
+    </div>
+
+    <div class="summary-card improvement-summary">
+        <p>Needs Improvement</p>
+        <h2 id="improvementIssues">--</h2>
+    </div>
+
+</div>
+
+
+<div class="issue-toolbar">
+
+    <h3>Detected Issues</h3>
+
+    <select id="categoryFilter" aria-label="Filter issues by category">
+
+        <option value="All">All Categories</option>
+
+        <option value="Performance">Performance</option>
+
+        <option value="SEO">SEO</option>
+
+        <option value="Accessibility">Accessibility</option>
+
+        <option value="Best Practices">Best Practices</option>
+
+    </select>
+
+</div>
+
+
+<div id="issuesList" class="issues-list">
+
+    <div class="empty-state">
+        Analyze a website to view detailed recommendations.
+    </div>
+
+</div>
+<!-- Website Comparison -->
+
+<div class="section-heading">
+
+    <h2>Website Comparison</h2>
+
+    <p>Compare two websites and discover how they perform.</p>
+
+</div>
+
+<div class="comparison-box">
+
+    <form id="compareForm">
+
+        <div class="comparison-inputs">
+
+            <div class="input-group">
+
+                <label for="websiteOne">Website 1</label>
+
+                <input
+                    type="url"
+                    id="websiteOne"
+                    placeholder="https://example.com"
+                    required
+                >
+
+            </div>
+
+            <div class="vs-badge">VS</div>
+
+            <div class="input-group">
+
+                <label for="websiteTwo">Website 2</label>
+
+                <input
+                    type="url"
+                    id="websiteTwo"
+                    placeholder="https://yourwebsite.com"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <p class="comparison-note">
+            Uses the selected Mobile or Desktop mode above.
+        </p>
+
+        <button type="submit" id="compareBtn">
+            Compare Websites →
+        </button>
+
+    </form>
+
+    <p id="compareStatus" role="status"></p>
+
+</div>
+
+<div id="comparisonResults" hidden>
+
+    <div class="comparison-table-wrapper">
+
+        <table class="comparison-table">
+
+            <thead>
+
+                <tr>
+                    <th>Metric</th>
+                    <th id="siteOneName">Website 1</th>
+                    <th id="siteTwoName">Website 2</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="comparisonBody"></tbody>
+
+        </table>
+
+    </div>
+
+    <div id="comparisonWinner" class="comparison-winner"></div>
+
+</div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WebPulse © 2026 | Developed by Shreyas Bhagwat</p>
+    </footer>
+
+   <script src="/vendor/jspdf.js"></script>
+<script src="report.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
