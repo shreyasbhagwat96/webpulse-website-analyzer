@@ -35,7 +35,7 @@ Libraries:
 - jsPDF
 
 ## View live Website 
--https://webpulse-website-analyzer.onrender.com/?utm_source=chatgpt.com
+-https://webpulse-website-analyzer.onrender.com
 
 ## Installation
 
