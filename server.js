@@ -3,11 +3,16 @@ const path = require("path");
 const analyzeWebsite = require("./services/analyzer");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.disable("x-powered-by");
 
 let isAnalyzing = false;
+
+let requestTimes = [];
+
+const MAX_REQUESTS = 10;
+const TIME_WINDOW = 10 * 60 * 1000;
 
 app.use(express.json({ limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -38,8 +43,9 @@ app.post("/api/analyze", async (req, res) => {
 
 const allowedOrigins = [
     "http://localhost:3000",
-    "http://127.0.0.1:3000"
-];
+    "http://127.0.0.1:3000",
+    process.env.RENDER_EXTERNAL_URL
+].filter(Boolean);
 
 if (origin && !allowedOrigins.includes(origin)) {
 
@@ -131,6 +137,22 @@ if (!["mobile", "desktop"].includes(device)) {
         });
     }
 
+    const now = Date.now();
+
+requestTimes = requestTimes.filter(
+    time => now - time < TIME_WINDOW
+);
+
+if (requestTimes.length >= MAX_REQUESTS) {
+
+    return res.status(429).json({
+        error: "Analysis limit reached. Please try again later."
+    });
+
+}
+
+requestTimes.push(now);
+
     isAnalyzing = true;
 
     try {
@@ -164,5 +186,14 @@ const results = await analyzeWebsite(
 app.listen(PORT, "127.0.0.1", () => {
 
     console.log(`WebPulse running at http://localhost:${PORT}`);
+
+})
+const HOST = process.env.RENDER === "true"
+    ? "0.0.0.0"
+    : "127.0.0.1";
+
+app.listen(PORT, HOST, () => {
+
+    console.log(`WebPulse running on port ${PORT}`);
 
 });
